@@ -1,0 +1,6 @@
+{
+  "name": "TohGG",
+  "description": "Singapore's #1 Pokémon TCG Pain Simulator — 60-pack Oripa live break, Buzzwole troll hijacks, Hot Pool surge pricing, and the Wall of Toh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

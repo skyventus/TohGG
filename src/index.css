@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090B10;
+    color: #F1F5F9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Holographic iridescent card foil shimmer */
+@keyframes holoSweep {
+  0% {
+    background-position: -200% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.holo-shimmer {
+  background-image: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.28) 32%,
+    rgba(245, 183, 0, 0.35) 42%,
+    rgba(0, 229, 255, 0.35) 52%,
+    rgba(255, 51, 102, 0.32) 62%,
+    transparent 76%
+  );
+  background-size: 260% 260%;
+  animation: holoSweep 3.2s linear infinite;
+  mix-blend-mode: color-dodge;
+}
+
+/* Pure CSS crimped booster pack foil ridges */
+.pack-crimp-top {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 2px,
+    rgba(0, 0, 0, 0.4) 2px,
+    rgba(0, 0, 0, 0.4) 4px
+  );
+}
+
+.pack-foil-sheen {
+  background-image: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.08) 58%,
+    rgba(255, 255, 255, 0) 80%
+  );
+}
+
+/* Violent screen shake for fake-outs and Buzzwole hijacks */
+@keyframes tohShake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12% { transform: translate3d(-10px, -6px, 0) rotate(-1.2deg); }
+  25% { transform: translate3d(11px, 7px, 0) rotate(1.4deg); }
+  37% { transform: translate3d(-12px, 5px, 0) rotate(-1.5deg); }
+  50% { transform: translate3d(10px, -7px, 0) rotate(1.1deg); }
+  62% { transform: translate3d(-8px, 6px, 0) rotate(-0.9deg); }
+  75% { transform: translate3d(7px, -4px, 0) rotate(0.7deg); }
+  88% { transform: translate3d(-4px, 3px, 0) rotate(-0.4deg); }
+}
+
+.animate-toh-shake {
+  animation: tohShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Rainbow prismatic fake-out light leak */
+@keyframes rainbowLeak {
+  0% { opacity: 0; filter: hue-rotate(0deg); }
+  20% { opacity: 0.92; filter: hue-rotate(90deg); }
+  50% { opacity: 0.78; filter: hue-rotate(210deg); }
+  80% { opacity: 0.95; filter: hue-rotate(310deg); }
+  100% { opacity: 0; filter: hue-rotate(360deg); }
+}
+
+.rainbow-light-leak {
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 51, 102, 0.65),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(0, 229, 255, 0.65),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(245, 183, 0, 0.7),
+      transparent 52%
+    ),
+    conic-gradient(
+      from 90deg at 50% 50%,
+      rgba(255, 0, 128, 0.42),
+      rgba(255, 200, 0, 0.42),
+      rgba(0, 255, 200, 0.42),
+      rgba(120, 80, 255, 0.42),
+      rgba(255, 0, 128, 0.42)
+    );
+  animation: rainbowLeak 0.95s ease-out forwards;
+}
+
+/* Receipt zig-zag serrated bottom edge */
+.receipt-edge {
+  background-image: linear-gradient(135deg, #F8F6F0 50%, transparent 50%),
+    linear-gradient(225deg, #F8F6F0 50%, transparent 50%);
+  background-position: 0 0;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-shimmer,
+  .animate-toh-shake,
+  .rainbow-light-leak {
+    animation: none !important;
+  }
+}
